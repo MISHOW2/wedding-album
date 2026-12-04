@@ -1,0 +1,48 @@
+/* Design tokens: change colours and fonts here */
+:root {
+  --bg: #f8f4ef;
+  --surface: #f9f5f0;
+  --tile: #f4ebe8;
+  --rose: #c99a98;
+  --rose-dark: #a8736f;
+  --rose-soft: #dcc2bd;
+  --text: #7d6462;
+  --text-light: #9a8381;
+  --border: #e3d9d4;
+
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-script: "Allura", cursive;
+
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow: 0 2px 22px rgba(110, 80, 70, 0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+h1, h2, p { margin: 0; font-weight: 400; }
+
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+
+/* Stops the page scrolling behind a popup */
+body:has(dialog[open]) { overflow: hidden; }
+
+button:focus-visible, input:focus-visible + span, a:focus-visible {
+  outline: 2px solid var(--rose-dark);
+  outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }

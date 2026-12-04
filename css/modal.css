@@ -1,0 +1,86 @@
+/* On phones the popup is a bottom sheet; on larger screens it is centred. */
+.modal {
+  width: 100%;
+  max-width: 100%;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 -8px 40px rgba(50, 35, 35, 0.25);
+  overscroll-behavior: contain;
+}
+.modal[open] { animation: sheet-up 0.25s ease-out; }
+.modal::backdrop { background: rgba(70, 60, 58, 0.45); }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .modal[open] { animation: none; } }
+
+.modal form { position: relative; padding: 52px 16px 0; text-align: center; }
+.modal__close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--rose-dark);
+  font-size: 2.3rem;
+  line-height: 1;
+}
+.modal__title { font-size: 1.65rem; line-height: 1.2; text-wrap: balance; }
+.modal__subtitle { font-size: 1.15rem; margin-top: 4px; text-wrap: balance; }
+
+.modal__options { display: flex; flex-direction: column; gap: 8px; margin: 20px 0 8px; text-align: left; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.option:has(input:checked) { border-color: var(--rose); background: var(--tile); }
+.option input { position: absolute; opacity: 0; }
+.option span { width: 30px; height: 30px; flex: none; border: 2px solid #c4b1ae; border-radius: 50%; }
+.option input:checked + span {
+  border-color: var(--rose-dark);
+  background: radial-gradient(circle, #bd8381 0 8px, transparent 9px);
+}
+
+/* Buttons stay visible even when there are many options */
+.modal__actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+.modal__actions .btn { flex: 1; min-width: 0; padding-inline: 12px; }
+
+@media (min-width: 700px) {
+  .modal { width: 556px; margin: auto; border-radius: var(--radius-sm); }
+  .modal form { padding: 58px 24px 0; }
+  .modal__title { font-size: 2.15rem; }
+  .modal__options { width: 320px; margin: 28px auto 24px; }
+  .modal__actions { justify-content: center; gap: 19px; padding-bottom: 30px; }
+  .modal__actions .btn { flex: none; min-width: 177px; }
+}
+
+/* Short screens, such as a phone held sideways */
+@media (max-height: 500px) {
+  .modal { max-height: 96dvh; }
+  .modal form { padding-top: 14px; }
+  .modal__title { font-size: 1.4rem; padding-inline: 44px; }
+  .modal__subtitle { display: none; }
+  .modal__options { flex-direction: row; flex-wrap: wrap; width: auto; margin: 14px 0 4px; }
+  .option { flex: 1 1 150px; min-height: 52px; gap: 10px; font-size: 1.2rem; }
+  .modal__actions { padding-bottom: 14px; }
+}

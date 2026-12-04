@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f4ef">
+  <title>Our Wedding Album</title>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <img class="header__sprig" src="assets/sprig.svg" alt="">
+      <h1 class="header__title" id="albumTitle">Our Wedding Album</h1>
+    </header>
+
+    <section class="card upload-card">
+      <div class="dropzone" id="dropzone">
+        <svg class="dropzone__icon" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 12h13l5-8h16l5 8h13a3 3 0 0 1 3 3v34a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"/><path d="M20 39a15 15 0 1 1 24 0M32 44V27M25 33l7-7 7 7"/></svg>
+        <h2 class="dropzone__title" id="dropTitle">Drop your photos here</h2>
+        <p class="dropzone__subtitle" id="dropSubtitle">or tap to choose from your phone</p>
+        <button class="btn btn--primary" type="button" data-upload>Upload photos</button>
+        <p class="dropzone__note">Photos join the shared album automatically</p>
+      </div>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Filter photos"></nav>
+
+    <section class="gallery" id="gallery" aria-label="Photos"></section>
+
+    <section class="empty" id="emptyState" hidden>
+      <p class="empty__text" id="emptyText">No photos yet — be the first to share</p>
+      <button class="btn btn--outline" type="button" data-upload>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5v12h14V9h-3M12 15V3M8 7l4-4 4 4"/></svg>
+        <span>Upload photos</span>
+      </button>
+    </section>
+  </main>
+
+  <button class="btn btn--primary fab" id="fab" type="button" data-upload hidden>+ Add photos</button>
+
+  <section class="progress card" id="progress" hidden aria-live="polite">
+    <p class="progress__label" id="progressLabel"></p>
+    <progress class="progress__bar" id="progressBar" max="100" value="0"></progress>
+    <p class="progress__hint">Please keep this page open</p>
+  </section>
+
+  <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
+
+  <dialog class="modal" id="uploadModal" aria-labelledby="modalTitle">
+    <form method="dialog" id="uploadForm">
+      <button class="modal__close" type="button" data-cancel aria-label="Close">&times;</button>
+      <h2 class="modal__title" id="modalTitle">Which part of the wedding?</h2>
+      <p class="modal__subtitle">Choose an album for your photos and videos.</p>
+      <div class="modal__options" id="categoryOptions" role="radiogroup" aria-labelledby="modalTitle"></div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+        <button class="btn btn--primary" type="submit">Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="viewer" id="viewer" aria-label="Photo viewer">
+    <button class="viewer__btn viewer__close" type="button" data-close aria-label="Close">&times;</button>
+    <div class="viewer__stage" id="viewerStage"></div>
+    <div class="viewer__bar">
+      <button class="viewer__btn" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <a class="viewer__link" id="viewerLink" target="_blank" rel="noopener">Open original</a>
+      <button class="viewer__btn" type="button" data-next aria-label="Next">&#8250;</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* Mobile first: the base rules are for phones, larger screens come last. */
+.page {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding:
+    calc(20px + env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    calc(112px + env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.header { text-align: center; margin-bottom: 18px; }
+.header__sprig { width: 140px; height: auto; }
+.header__title {
+  font-family: var(--font-script);
+  font-size: clamp(2.3rem, 11.5vw, 3.9rem);
+  color: var(--rose-dark);
+  line-height: 1.15;
+}
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.gallery .tile--placeholder:nth-child(n + 7) { display: none; }
+
+.empty { text-align: center; padding-top: 32px; }
+.empty__text { font-size: 1.3rem; margin-bottom: 18px; text-wrap: balance; }
+
+@media (min-width: 700px) {
+  .page { padding: 40px 44px 90px; }
+  .header { margin-bottom: 28px; }
+  .header__sprig { width: 190px; }
+  .gallery { grid-template-columns: repeat(4, 1fr); gap: 17px; }
+  .gallery .tile--placeholder:nth-child(n + 7) { display: grid; }
+  .empty { padding-top: 66px; }
+  .empty__text { font-size: 1.7rem; margin-bottom: 28px; }
+}

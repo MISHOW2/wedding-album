@@ -67,6 +67,8 @@ The URL stays the same. The popup and filter buttons update automatically.
 - Without `GUEST_CODE`, anyone who finds the site can view and upload. Setting it is recommended.
   Give guests the link with `?code=yourcode` on the end (for example as a QR code).
 - With `PUBLIC_VIEW: true`, anyone holding a file's Drive link can view that file.
+- The app restricts Drive downloads, printing, and copying for viewers/commenters on listed and newly uploaded files, and hides the original-file link in the viewer. Deploy the updated Apps Script to apply the restriction to existing files in the album listing when guests next load it.
+- This is not DRM: guests can still capture displayed images (for example with screenshots or browser developer tools).
 - Files count against the owner's Drive storage. Check there is enough space for videos.
 - Apps Script has daily quotas and limits on simultaneous requests. Test with large videos from a few phones before the day.
 - Guests should keep the page open until the upload finishes.

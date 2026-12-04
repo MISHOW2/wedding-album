@@ -14,11 +14,13 @@ function photoTile(photo, index, list) {
   const tile = el("button", { type: "button", className: "tile" });
   tile.setAttribute("aria-label", `Open ${photo.name}`);
   tile.addEventListener("click", () => openViewer(list, index));
+  tile.addEventListener("contextmenu", (event) => event.preventDefault());
+  tile.addEventListener("dragstart", (event) => event.preventDefault());
 
   // Demo videos are local files, so they need a <video> element for a preview.
   const media = photo.isLocal && photo.type === "video"
-    ? el("video", { src: `${photo.thumbUrl}#t=0.1`, muted: true, playsInline: true, preload: "metadata" })
-    : el("img", { src: photo.thumbUrl, alt: photo.name, loading: "lazy" });
+    ? el("video", { src: `${photo.thumbUrl}#t=0.1`, muted: true, playsInline: true, preload: "metadata", draggable: false })
+    : el("img", { src: photo.thumbUrl, alt: photo.name, loading: "lazy", draggable: false });
 
   // Drive may need a moment to create a thumbnail: show the icon meanwhile.
   media.addEventListener("error", () => media.replaceWith(placeholderTile().firstElementChild));

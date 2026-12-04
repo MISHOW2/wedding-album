@@ -62,6 +62,7 @@ function uploadChunk(request) {
   if (status === 200 || status === 201) { // finished
     const file = DriveApp.getFileById(JSON.parse(response.getContentText()).id);
     if (SETTINGS.PUBLIC_VIEW) makeViewable(file);
+    restrictDownloads(file);
     session.photo = toPhoto(file, session.category);
     saveSession(request.uploadId, session);
     return { photo: session.photo };

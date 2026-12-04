@@ -7,11 +7,11 @@ let index = 0;
 function media(photo) {
   if (photo.type === "video") {
     return photo.isLocal
-      ? el("video", { src: photo.viewUrl, controls: true, playsInline: true, autoplay: true })
+      ? el("video", { src: photo.viewUrl, controls: true, playsInline: true, autoplay: true, draggable: false })
       : el("iframe", { src: photo.viewUrl.replace(/\/view$/, "/preview"), allow: "autoplay; fullscreen", title: photo.name });
   }
   // Ask Drive for a larger copy than the one used in the grid.
-  return el("img", { src: photo.thumbUrl.replace("sz=w600", "sz=w1600"), alt: photo.name });
+  return el("img", { src: photo.thumbUrl.replace("sz=w600", "sz=w1600"), alt: photo.name, draggable: false });
 }
 
 function show(next) {
@@ -19,8 +19,6 @@ function show(next) {
   index = next;
   const photo = items[index];
   $("#viewerStage").replaceChildren(media(photo));
-  $("#viewerLink").href = photo.viewUrl;
-  $("#viewerLink").hidden = Boolean(photo.isLocal);
   $("[data-prev]").disabled = index === 0;
   $("[data-next]").disabled = index === items.length - 1;
 }
@@ -39,6 +37,8 @@ export function initViewer() {
   $("[data-close]").addEventListener("click", () => dialog.close());
   $("[data-prev]").addEventListener("click", () => show(index - 1));
   $("[data-next]").addEventListener("click", () => show(index + 1));
+  dialog.addEventListener("contextmenu", (event) => event.preventDefault());
+  dialog.addEventListener("dragstart", (event) => event.preventDefault());
   dialog.addEventListener("close", () => stage.replaceChildren()); // stops video
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") show(index - 1);

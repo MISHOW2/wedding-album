@@ -48,7 +48,17 @@ function listPhotos() {
   return found
     .sort(function (a, b) { return b.created - a.created; })
     .slice(0, SETTINGS.MAX_PHOTOS_LISTED)
-    .map(function (item) { return toPhoto(item.file, item.category); });
+    .map(function (item) {
+      restrictDownloads(item.file);
+      return toPhoto(item.file, item.category);
+    });
+}
+
+function restrictDownloads(file) {
+  const permissions = Drive.Files.get(file.getId(), { fields: 'copyRequiresWriterPermission' });
+  if (!permissions.copyRequiresWriterPermission) {
+    Drive.Files.update({ copyRequiresWriterPermission: true }, file.getId());
+  }
 }
 
 function toPhoto(file, categoryId) {

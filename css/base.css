@@ -1,5 +1,7 @@
 /* Design tokens: change colours and fonts here */
 :root {
+  color-scheme: light;
+
   --bg: #f8f4ef;
   --surface: #f9f5f0;
   --tile: #f4ebe8;

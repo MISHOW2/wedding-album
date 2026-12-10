@@ -4,7 +4,7 @@ export const CONFIG = {
   // Leave empty to run in DEMO mode: nothing is saved to Google Drive.
   API_URL: "https://script.google.com/macros/s/AKfycbze08SEpNyJCk7zCg2qjHBCv8Z5Gud6QeO427FmfX_EyS5sTXPfOzfBzaYPPCYc7jsr/exec",
 
-  albumTitle: "Our Wedding Album",
+  albumTitle: "P&P Lobola Luncheon",
 
   // Used in DEMO mode only. Once API_URL is set, the options come from
   // backend/Config.gs, so that is the place to change them.

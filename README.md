@@ -1,4 +1,4 @@
-# P&P Lobola lucheon 
+# P&P Lobola Luncheon
 
 Vanilla HTML, CSS and JavaScript. Photos and videos are saved to **your** Google Drive.
 Guests do not need to sign in.

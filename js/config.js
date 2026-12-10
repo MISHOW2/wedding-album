@@ -2,7 +2,7 @@
 export const CONFIG = {
   // Paste your Apps Script web app URL here (see README).
   // Leave empty to run in DEMO mode: nothing is saved to Google Drive.
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbze08SEpNyJCk7zCg2qjHBCv8Z5Gud6QeO427FmfX_EyS5sTXPfOzfBzaYPPCYc7jsr/exec",
 
   albumTitle: "Our Wedding Album",
 

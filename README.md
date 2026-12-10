@@ -1,4 +1,4 @@
-# Our Wedding Album
+# P&P Lobola lucheon 
 
 Vanilla HTML, CSS and JavaScript. Photos and videos are saved to **your** Google Drive.
 Guests do not need to sign in.

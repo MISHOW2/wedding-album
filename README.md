@@ -58,6 +58,7 @@ In demo mode uploads disappear on refresh.
 Edit `CATEGORIES` in `backend/Config.gs`, then **Deploy → Manage deployments → Edit → Version: New version → Deploy**.
 The URL stays the same. The popup and filter buttons update automatically.
 
+- Change `ROOT_FOLDER_NAME` in `backend/Config.gs` to set the Drive album folder name. If the folder already exists, rename it in Drive too; its ID is stored in Script Properties.
 - Add: add a line with a new `id`. Its folder is created automatically.
 - Rename: change `label` only. The existing Drive folder keeps its old name; rename it in Drive if you like.
 - Remove: delete the line. Its files stay in Drive but are hidden from the website.

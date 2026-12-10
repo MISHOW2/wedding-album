@@ -9,7 +9,7 @@ const SETTINGS = {
     { id: 'details',   label: 'Details' },
   ],
 
-  ROOT_FOLDER_NAME: 'Wedding Album',
+  ROOT_FOLDER_NAME: 'P&P Lobola Luncheon',
 
   // Optional secret. If set (e.g. 'rose2026'), share the site as
   // https://yoursite.com/?code=rose2026 and others cannot view or upload.

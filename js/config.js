@@ -17,7 +17,7 @@ export const CONFIG = {
   maxFileSizeMB: 500,
 
   // Must be a multiple of 256 KB (a Google Drive rule).
-  chunkSizeBytes: 5 * 1024 * 1024,
+  chunkSizeBytes: 10 * 1024 * 1024,
 
   placeholderTiles: 8,
 };
